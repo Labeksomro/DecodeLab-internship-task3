@@ -1,0 +1,52 @@
+-- INSERT DATA (CREATE)
+
+INSERT INTO students (full_name, email, age)
+VALUES 
+('Ali Khan', 'ali@example.com', 20),
+('Sara Ahmed', 'sara@example.com', 22);
+
+INSERT INTO courses (course_name, course_fee, duration_months)
+VALUES 
+('Full Stack Development', 25000, 6),
+('Graphic Design', 18000, 4);
+
+INSERT INTO enrollments (student_id, course_id, enrollment_date)
+VALUES 
+(1, 1, '2026-04-20'),
+(2, 2, '2026-04-21');
+
+
+-- READ
+
+SELECT * FROM students;
+
+SELECT s.full_name, c.course_name
+FROM enrollments e
+JOIN students s ON e.student_id = s.student_id
+JOIN courses c ON e.course_id = c.course_id;
+
+
+-- UPDATE
+
+UPDATE students
+SET age = 23
+WHERE student_id = 1;
+
+
+-- DELETE
+
+DELETE FROM enrollments
+WHERE enrollment_id = 2;
+
+
+-- EXTRA QUERIES
+
+SELECT COUNT(*) AS total_students FROM students;
+
+SELECT 
+    c.course_name,
+    COUNT(e.enrollment_id) AS total_enrollments,
+    COUNT(e.enrollment_id) * c.course_fee AS total_revenue
+FROM courses c
+LEFT JOIN enrollments e ON c.course_id = e.course_id
+GROUP BY c.course_id;
